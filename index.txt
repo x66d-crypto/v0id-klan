@@ -1,0 +1,17 @@
+NAZWA_KLANU=V0ID
+TAG_KLANU=V0ID
+DISCORD=discord.gg/vo1d
+GRUPA_ROBLOX=V0ID
+CZLONKOWIE=10
+MAX_CZLONKOW=10
+GEMY_SKARBIEC=3.07B
+HUGE_PETY=186
+MIEJSCE_TOP=#2
+CEL_TYGODNIA_PROCENT=78
+CEL_TYGODNIA_TEKST=3.07B / 20B Gemów
+
+[Leaderówka]
+xvcnz2115| Leader | 29 Huge | 0 Gems Donated
+kaweq10 | Officer | 29 Huge | 0 Gems Donated
+franczeesk | Officer | 19 Huge | 0 Gems Donated
+Ganster12334452 | Officer | 14 Huge | 0 Gems Donated

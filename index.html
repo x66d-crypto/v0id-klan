@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V0ID | Klan V0ID</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090b14;
+      --bg-card: #121626;
+      --bg-card-hover: #181e33;
+      --cyan-gem: #00e5ff;
+      --cyan-glow: rgba(0, 229, 255, 0.25);
+      --gold-coin: #ffbe0b;
+      --gold-glow: rgba(255, 190, 11, 0.25);
+      --purple-dm: #9d4edd;
+      --purple-glow: rgba(157, 78, 221, 0.3);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(157, 78, 221, 0.1) 0%, transparent 45%);
+    }
+
+    h1, h2, h3, .badge, .stat-value {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag-pill {
+      background: linear-gradient(135deg, var(--cyan-gem), var(--purple-dm));
+      color: #05070e;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan-gem);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 70px 0 50px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--cyan-gem);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: linear-gradient(to right, #ffffff, var(--cyan-gem), var(--purple-dm));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 30px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan-gem), #00b4d8);
+      color: #060913;
+      box-shadow: 0 8px 24px var(--cyan-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold-coin);
+    }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      transition: 0.25s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+    }
+
+    .stat-card.cyan { border-top: 3px solid var(--cyan-gem); }
+    .stat-card.gold { border-top: 3px solid var(--gold-coin); }
+    .stat-card.purple { border-top: 3px solid var(--purple-dm); }
+    .stat-card.green { border-top: 3px solid #10b981; }
+
+    .stat-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .cyan .stat-value { color: var(--cyan-gem); }
+    .gold .stat-value { color: var(--gold-coin); }
+    .purple .stat-value { color: #c77dff; }
+    .green .stat-value { color: #34d399; }
+
+    /* GOAL BAR */
+    .goal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 60px;
+    }
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan-gem), var(--purple-dm));
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .info-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--cyan-gem);
+    }
+
+    .info-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .info-card li::before {
+      content: "💎 ";
+    }
+
+    /* LEADERBOARD */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: var(--purple-dm);
+      color: white;
+      border-color: var(--purple-dm);
+    }
+
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    .role-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .role-lider { background: rgba(255, 190, 11, 0.15); color: var(--gold-coin); }
+    .role-oficer { background: rgba(157, 78, 221, 0.2); color: #d8b4fe; }
+    .role-grinder { background: rgba(0, 229, 255, 0.15); color: var(--cyan-gem); }
+    .role-czlonek { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      margin-top: 50px;
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10b981;
+      color: #04130d;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">
+        <span class="tag-pill" id="nav-tag">[V0ID]</span>
+        <span id="nav-name">V0ID</span>
+      </div>
+      <div class="nav-links">
+        <a href="#o-klanie">O klanie</a>
+        <a href="#wymagania">Wymagania</a>
+        <a href="#topka">Top Gracze</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="hero-badge">🐾 ROBLOX • PET SIMULATOR X</div>
+    <h1 id="hero-title">V0ID</h1>
+    <p>Polski klan w Pet Simulator X nastawiony na wspólne farmienie eventów, handel w Trading Plaza oraz rozbudowę klanowego skarbca.</p>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="copyText('discord')">📋 Kopiuj Discord klanu</button>
+      <button class="btn btn-secondary" onclick="copyText('roblox')">🎮 Kopiuj nazwę grupy Roblox</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card cyan">
+        <div class="stat-label">Skarbiec Klanu</div>
+        <div class="stat-value" id="stat-gemy">14.7B</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">Pety Huge w Klanie</div>
+        <div class="stat-value" id="stat-huge">186</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">Pozycja w Topce</div>
+        <div class="stat-value" id="stat-top">#12</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Członkowie</div>
+        <div class="stat-value" id="stat-czlonkowie">42 / 50</div>
+      </div>
+    </div>
+
+    <div class="goal-box">
+      <div class="goal-header">
+        <span>🎯 Cel tygodniowy skarbca</span>
+        <span id="goal-text" style="color: var(--cyan-gem);">15.6B / 20B Gems (78%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="goal-bar"></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="o-klanie" class="container">
+    <h2 class="section-title">Dlaczego klan V0ID?</h2>
+    <p class="section-sub">Wspieramy się na każdym etapie gry – od Void World po Trading Plaza</p>
+
+    <div class="cards-3">
+      <div class="info-card">
+        <h3>Wspólny Grind</h3>
+        <ul>
+          <li>Prywatne serwery VIP do farmienia eventów i skrzyń</li>
+          <li>Wspólne boosty szczęścia i monet</li>
+          <li>Pomoc przy odblokowywaniu trudniejszych stref</li>
+        </ul>
+      </div>
+      <div class="info-card" id="wymagania">
+        <h3>Wymagania Rekrutacji</h3>
+        <ul>
+          <li>Minimum 1x pet Huge lub 10B+ wartości ekwipunku</li>
+          <li>Aktywność na Discordzie i w grze</li>
+          <li>Tygodniowa składka do skarbca klanowego</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>System Rang</h3>
+        <ul>
+          <li><strong>Lider / Oficer:</strong> Zarządzanie skarbcem i giveawayami</li>
+          <li><strong>Top Grinder:</strong> Najwyższe wpłaty tygodniowe</li>
+          <li><strong>Członek:</strong> Pełny dostęp do serwerów VIP i wycen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="topka" class="container">
+    <h2 class="section-title">Top Gracze Klanu</h2>
+    <p class="section-sub">Najaktywniejsi członkowie z największą liczbą petów Huge i wpłat</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterTable('all', this)">Wszyscy</button>
+      <button class="filter-btn" onclick="filterTable('zarzad', this)">Zarząd</button>
+      <button class="filter-btn" onclick="filterTable('grinder', this)">Grinderzy</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nick Roblox</th>
+            <th>Ranga</th>
+            <th>Posiadane Huge</th>
+            <th>Wpłacone Gemy</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p id="footer-copy">© 2026 V0ID • Nieoficjalna strona klanowa gry Pet Simulator X (Roblox)</p>
+  </footer>
+
+  <div class="toast" id="toast">Skopiowano do schowka!</div>
+
+  <script>
+    // =========================================================================
+    // BLOK KONFIGURACYJNY (Fallback gdy brak dostępu do index.txt)
+    // =========================================================================
+    const KLAN_CONFIG = {
+      NAZWA_KLANU: "V0ID",
+      TAG_KLANU: "V0ID",
+      DISCORD: "dc.gg/v0id",
+      GRUPA_ROBLOX: "V0ID PSX",
+      CZLONKOWIE: "10",
+      MAX_CZLONKOW: "10",
+      GEMY_SKARBIEC: "3.07B",
+      HUGE_PETY: "186",
+      MIEJSCE_TOP: "#2",
+      CEL_TYGODNIA_PROCENT: "2.7",
+      CEL_TYGODNIA_TEKST: "2.07B / 20B Gems",
+      GRACZE: [
+        { nick: "xvcnz2115", ranga: "Lider", huge: "29 Huge", gemy: "0 Gems Donated" },
+        { nick: "kaweq10", ranga: "Oficer", huge: "??? Huge", gemy: "0 Gems Donated" },
+        { nick: "franczeesk", ranga: "Oficer", huge: "??? Huge", gemy: "0 Gems Donated" },
+        { nick: "Ganste12334452", ranga: "Oficer", huge: "??? Huge", gemy: "0 Gems Donated" },
+        { nick: "maszszszalt", ranga: "Top Grinder", huge: "227 Huge", gemy: "0 Gems Donated" },
+        { nick: "eryko123p", ranga: "Top Grinder", huge: "??? Huge", gemy: "0 Gems Donated" },
+        { nick: "iloverobloxy_123", ranga: "Top Grinder", huge: "??? Huge", gemy: "0 Gems Donated" },
+        { nick: "menskimisiek", ranga: "Top Grinder", huge: "??? Huge", gemy: "0 Gems Donated" },
+        { nick: "JestemFajny_77", ranga: "Członek", huge: "??? Huge", gemy: "0 Gems Donated" },
+        { nick: "BartoszGr337", ranga: "Członek", huge: "??? Huge", gemy: "0 Gems Donated" },
+      ]
+    };
+    // =========================================================================
+
+    let aktualnyFiltr = 'all';
+
+    function renderujTabele(listaGraczy) {
+      const tbody = document.getElementById('leaderboard-body');
+      tbody.innerHTML = '';
+
+      listaGraczy.forEach((gracz, index) => {
+        const rangaLower = gracz.ranga.toLowerCase();
+        let kategoriaFiltru = 'grinder';
+        let klasaBadge = 'role-grinder';
+
+        if (rangaLower.includes('lider')) {
+          kategoriaFiltru = 'zarzad';
+          klasaBadge = 'role-lider';
+        } else if (rangaLower.includes('oficer')) {
+          kategoriaFiltru = 'zarzad';
+          klasaBadge = 'role-oficer';
+        } else if (rangaLower.includes('członek') || rangaLower.includes('czlonek')) {
+          kategoriaFiltru = 'grinder';
+          klasaBadge = 'role-czlonek';
+        }
+
+        const tr = document.createElement('tr');
+        tr.dataset.role = kategoriaFiltru;
+        if (aktualnyFiltr !== 'all' && aktualnyFiltr !== kategoriaFiltru) {
+          tr.style.display = 'none';
+        }
+
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td><strong>${gracz.nick}</strong></td>
+          <td><span class="role-badge ${klasaBadge}">${gracz.ranga}</span></td>
+          <td>${gracz.huge}</td>
+          <td>${gracz.gemy}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function zastosujDane(dane) {
+      document.title = `${dane.NAZWA_KLANU} | Klan Pet Simulator X`;
+      document.getElementById('nav-tag').textContent = `[${dane.TAG_KLANU}]`;
+      document.getElementById('nav-name').textContent = dane.NAZWA_KLANU;
+      document.getElementById('hero-title').textContent = dane.NAZWA_KLANU;
+      document.getElementById('footer-copy').textContent = `© 2026 ${dane.NAZWA_KLANU} • Nieoficjalna strona klanowa gry Pet Simulator X (Roblox)`;
+
+      document.getElementById('stat-gemy').textContent = dane.GEMY_SKARBIEC;
+      document.getElementById('stat-huge').textContent = dane.HUGE_PETY;
+      document.getElementById('stat-top').textContent = dane.MIEJSCE_TOP;
+      document.getElementById('stat-czlonkowie').textContent = `${dane.CZLONKOWIE} / ${dane.MAX_CZLONKOW}`;
+
+      const procent = Math.min(100, Math.max(0, parseInt(dane.CEL_TYGODNIA_PROCENT) || 0));
+      document.getElementById('goal-text').textContent = `${dane.CEL_TYGODNIA_TEKST} (${procent}%)`;
+      document.getElementById('goal-bar').style.width = `${procent}%`;
+
+      renderujTabele(dane.GRACZE || []);
+    }
+
+    async function zaladujZPlikuTxt() {
+      zastosujDane(KLAN_CONFIG);
+
+      try {
+        const response = await fetch('index.txt?t=' + Date.now());
+        if (!response.ok) return;
+
+        const text = await response.text();
+        const noweDane = { ...KLAN_CONFIG, GRACZE: [] };
+        let trybGraczy = false;
+
+        text.split('\n').forEach(linia => {
+          const oczyszczona = linia.trim();
+          if (!oczyszczona || oczyszczona.startsWith('#')) return;
+
+          if (oczyszczona.toUpperCase() === '[GRACZE]') {
+            trybGraczy = true;
+            return;
+          }
+
+          if (trybGraczy) {
+            const czesci = oczyszczona.split('|').map(s => s.trim());
+            if (czesci.length >= 4) {
+              noweDane.GRACZE.push({
+                nick: czesci[0],
+                ranga: czesci[1],
+                huge: czesci[2],
+                gemy: czesci[3]
+              });
+            }
+          } else {
+            const idx = oczyszczona.indexOf('=');
+            if (idx > -1) {
+              const klucz = oczyszczona.substring(0, idx).trim();
+              const wartosc = oczyszczona.substring(idx + 1).trim();
+              if (klucz in noweDane && klucz !== 'GRACZE') {
+                noweDane[klucz] = wartosc;
+              }
+            }
+          }
+        });
+
+        if (noweDane.GRACZE.length === 0) {
+          noweDane.GRACZE = KLAN_CONFIG.GRACZE;
+        }
+
+        KLAN_CONFIG.DISCORD = noweDane.DISCORD;
+        KLAN_CONFIG.GRUPA_ROBLOX = noweDane.GRUPA_ROBLOX;
+        zastosujDane(noweDane);
+      } catch (e) {
+        console.log('Tryb lokalny (file://) – użyto danych z bloku konfiguracyjnego.');
+      }
+    }
+
+    function copyText(typ) {
+      const tekst = typ === 'discord' ? KLAN_CONFIG.DISCORD : KLAN_CONFIG.GRUPA_ROBLOX;
+      navigator.clipboard.writeText(tekst);
+      const toast = document.getElementById('toast');
+      toast.textContent = `Skopiowano: ${tekst}`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function filterTable(role, btn) {
+      aktualnyFiltr = role;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#leaderboard-body tr').forEach(row => {
+        if (role === 'all' || row.dataset.role === role) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    zaladujZPlikuTxt();
+  </script>
+</body>
+</html>
